@@ -1,9 +1,17 @@
-﻿<Application x:Class="pr10.App"
+﻿<Application x:Class="CinemaApp.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:pr10"
+             xmlns:inf="clr-namespace:CinemaApp.Infrastructure"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        
+        <inf:BoolToTextConverter x:Key="BoolToTextConverter"/>
+        <inf:BoolToButtonTextConverter x:Key="BoolToButtonTextConverter"/>
+        <inf:BoolToToggleTextConverter x:Key="BoolToToggleTextConverter"/>
+        <inf:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+
+        
+        <inf:SeatColorConverter x:Key="SeatColorConverter"/>
+        <inf:SeatEnabledConverter x:Key="SeatEnabledConverter"/>
     </Application.Resources>
 </Application>

@@ -1,0 +1,51 @@
+﻿<Page x:Class="CinemaApp.Views.CheckoutView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление билета" Background="#FFF0F5">
+    <Grid Margin="20">
+        <Border Background="White" BorderBrush="#FF69B4" BorderThickness="2" 
+                CornerRadius="15" Padding="30" Width="500" 
+                VerticalAlignment="Center" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="🎟️ Оформление билета" FontSize="24" FontWeight="Bold" 
+                           Foreground="#C71585" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <Border Background="#FFF0F5" BorderBrush="#FF69B4" BorderThickness="1" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock FontSize="16" Margin="0,0,0,10">
+                            <Run Text="🎬 Фильм: " FontWeight="Bold" Foreground="#C71585"/>
+                            <Run Text="{Binding MovieTitle, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock FontSize="16" Margin="0,0,0,10">
+                            <Run Text="🏛️ Зал: " FontWeight="Bold" Foreground="#C71585"/>
+                            <Run Text="{Binding HallNumber, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock FontSize="16" Margin="0,0,0,10">
+                            <Run Text="📅 Дата и время: " FontWeight="Bold" Foreground="#C71585"/>
+                            <Run Text="{Binding SessionDateTime, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock FontSize="16" Margin="0,0,0,10">
+                            <Run Text="💺 Место: " FontWeight="Bold" Foreground="#C71585"/>
+                            <Run Text="{Binding SeatNumber, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock FontSize="20" Margin="0,10,0,0">
+                            <Run Text="💰 Цена: " FontWeight="Bold" Foreground="#C71585"/>
+                            <Run Text="{Binding Price, Mode=OneWay}" FontWeight="Bold" Foreground="#FF69B4"/>
+                            <Run Text=" ₽" FontWeight="Bold" Foreground="#FF69B4"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Подтвердить" Width="180" Height="45" Margin="0,0,10,0"
+                            Background="#FF69B4" Foreground="White" FontSize="16" FontWeight="Bold"
+                            Command="{Binding ConfirmCommand}"/>
+                    <Button Content="Отмена" Width="180" Height="45"
+                            Background="#CCCCCC" Foreground="#666666" FontSize="16" FontWeight="Bold"
+                            Command="{Binding CancelCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

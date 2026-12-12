@@ -1,24 +1,34 @@
-﻿using System.Text;
+﻿using CinemaApp.Infrastructure;
+using CinemaApp.Views;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace pr10
+namespace CinemaApp
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new MainView());
         }
+
+        private void GoToMain(object sender, RoutedEventArgs e)
+            => MainFrame.Navigate(new MainView());
+
+        private void GoToProfile(object sender, RoutedEventArgs e)
+        {
+            // Проверяем, авторизован ли пользователь
+            if (!SessionManager.Instance.IsLoggedIn)
+            {
+                MessageBox.Show("Сначала войдите в аккаунт!", "Внимание",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                MainFrame.Navigate(new AuthView()); // Перенаправляем на вход
+                return;
+            }
+            MainFrame.Navigate(new ProfileView());
+        }
+
+        private void GoToAuth(object sender, RoutedEventArgs e)
+            => MainFrame.Navigate(new AuthView());
     }
 }
